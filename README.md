@@ -1,26 +1,25 @@
-# SNLP-Projects
-Projects undertaken during the course SNLP i.e Speech and Natural Language Processing
+# SNLP Projects
 
-Datasets used:
+Assignments from my Speech and Natural Language Processing course at NMIMS (2024). It starts with bag-of-words and spam filters and works up to fine-tuned transformers, semantic search and topic modelling. Each folder is a self-contained notebook (or a few) with its dataset.
 
-Assignment 1 : Text Classifier and Text preprocessing (https://www.kaggle.com/datasets/uciml/sms-spam-collection-dataset/data).
+| # | What I built | Data |
+|---|---|---|
+| 1 | Text preprocessing and a spam classifier | [SMS Spam Collection](https://www.kaggle.com/datasets/uciml/sms-spam-collection-dataset/data) |
+| 2 | Bag of Words, Word2Vec and Skip-gram embeddings | [IMDB 50k reviews](https://www.kaggle.com/datasets/lakshmi25npathi/imdb-dataset-of-50k-movie-reviews/data) |
+| 3a | Sentiment with RNN and LSTM in PyTorch | IMDB |
+| 3b | A date parser using regex only, no libraries | `date_parser_testcases.csv` (included) |
+| 5 | Fine-tuning a transformer for review classification | IMDB |
+| 6a | Question answering with a token-level IoU metric | [SQuAD](https://www.kaggle.com/datasets/stanfordu/stanford-question-answering-dataset) |
+| 6b | NER with DeBERTa for PII detection | [Learning Agency Lab PII competition](https://www.kaggle.com/competitions/pii-detection-removal-from-educational-data/overview) |
+| 7a | Matching new support queries to resolved ones (fuzzy search, BoW + TF-IDF, cosine similarity) | included |
+| 7b | Matching names across two messy lists | included |
+| 8 | Semantic search: bi-encoders trained with cosine similarity, contrastive and multiple-negatives ranking loss, plus a cross-encoder | [Quora Question Pairs](https://www.kaggle.com/competitions/quora-question-pairs/overview) |
+| 9 | Topic modelling with LSA, LDA, NMF and BERTopic | [NIPS papers](https://www.kaggle.com/datasets/benhamner/nips-papers/data) |
 
-Assignment 2 : Bag of Words, Words2Vec,SkipGram (https://www.kaggle.com/datasets/lakshmi25npathi/imdb-dataset-of-50k-movie-reviews/data).
+## Running
 
-Assignment 3 : Part 1 : Uses same IMDB Dataset to do RNN and LSTM using Pytorch.
+Everything is Jupyter notebooks in Python. The usual suspects are needed: `pandas`, `scikit-learn`, `torch`, `transformers`, `sentence-transformers`, `gensim`, `bertopic`. The transformer notebooks are much happier on a GPU (Colab or Kaggle works fine).
 
-Assignment 3 : Part 2 : Uses dateparser_testcases.csv (uploaded) to do dateparsing without any libraries using regex, etc.          
+Some datasets (SQuAD, Quora, the PII competition) are too big to include, so grab them from the Kaggle links above.
 
-Assignment 5 : Finetuning Transformers on IMDB Dataset.
-
-Assignment 6 : Part 1 : Using Stanford Question Answering Dataset to make q&a model with token level IoU metric (https://www.kaggle.com/datasets/stanfordu/stanford-question-answering-dataset).
-
-Assignment 6 : Part 2 : NER and DeBerta model on The Learning Agency Lab - PII Data Detection dataset (https://www.kaggle.com/competitions/pii-detection-removal-from-educational-data/overview).
-
-Assignment 7 : Part 1 : Match unresolved queries with already resolved queries using Fuzzy Search and BoW + Tfidf with cosine similarity for the same.
-
-Assignment 7 : Part 2 : Match names between 2 lists.
-
-Assignment 8 : Sematic Search by training a bi-encoder using Cosine Similarity Loss, Contrastive Loss, Multiple Negative Ranking Loss and training a cross-encoder (https://www.kaggle.com/competitions/quora-question-pairs/overview)
-
-Assignment 9 : Topic Modelling using LSA, LDA, NMF and BERTopic (https://www.kaggle.com/datasets/benhamner/nips-papers/data)
+On Windows, enable long paths before cloning (`git config --global core.longpaths true`), since some folder names are long.
